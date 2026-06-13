@@ -1,63 +1,13 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The First Supper</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="/src/styles.css" />
-</head>
-<body>
-  <div id="app"></div>
-
-  <!-- cinematic letterbox bars -->
-  <div class="letterbox letterbox--top"></div>
-  <div class="letterbox letterbox--bottom"></div>
-
-  <!-- title / entry screen -->
-  <div id="title-screen">
-    <div class="title-inner">
-      <p class="title-over">a table is set at the beginning of everything</p>
-      <h1 class="title-main">The First<br/>Supper</h1>
-      <p class="title-under">one will ask. one will answer. the room will turn to light.</p>
-      <button id="enter-btn" type="button">be seated</button>
-    </div>
-  </div>
-
-  <!-- dialogue overlay -->
-  <div id="dialogue" class="hidden">
-    <p id="dlg-name" class="dlg-name"></p>
-    <p id="dlg-text" class="dlg-text"></p>
-    <p id="dlg-hint" class="dlg-hint">click to continue</p>
-  </div>
-
-  <!-- centered ceremony text for the finale -->
-  <div id="ceremony" class="hidden">
-    <p id="ceremony-text"></p>
-  </div>
-
-  <!-- movement hint -->
-  <p id="move-hint" class="hidden">drag to look &middot; scroll to draw near &middot; click the woman watching you across the table</p>
-
-  <!-- end card -->
-  <div id="end-card" class="hidden">
-    <p class="end-line">Nobody said the word.</p>
-    <p class="end-line">The light said it for her.</p>
-    <button id="again-btn" type="button">sit again</button>
-  </div>
-
-  <button id="mute-btn" class="hidden" type="button" aria-label="toggle sound">sound on</button>
-
-  <!-- recognition flooding the frame as light -->
-  <div id="flash"></div>
-
-  <div id="fade"></div>
-
-  <script type="module" src="/src/main.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The First Supper</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

@@ -1,0 +1,35 @@
+:root {
+  --display-font: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --text-font: 'Avenir Next', 'Gill Sans', Candara, sans-serif;
+  --ui-font: 'Gill Sans', 'Avenir Next', Candara, sans-serif;
+
+  font: 16px/1.45 var(--text-font);
+  color: #f7e8cc;
+  background: #0f121a;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+button,
+canvas {
+  -webkit-tap-highlight-color: transparent;
+}
