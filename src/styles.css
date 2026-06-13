@@ -1,0 +1,277 @@
+:root {
+  --ink: #efe6d4;
+  --ink-dim: #b9ad96;
+  --candle: #e8b96a;
+  --night: #07060a;
+  --serif: "Cormorant Garamond", "Georgia", serif;
+  --fell: "IM Fell English", "Georgia", serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--ink);
+  font-family: var(--serif);
+}
+
+#app, #app canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+}
+
+/* ---------- letterbox ---------- */
+.letterbox {
+  position: fixed;
+  left: 0; right: 0;
+  height: 0;
+  background: #000;
+  z-index: 5;
+  transition: height 1.6s cubic-bezier(0.6, 0, 0.2, 1);
+  pointer-events: none;
+}
+.letterbox--top { top: 0; }
+.letterbox--bottom { bottom: 0; }
+body.cinema .letterbox { height: 7vh; }
+
+/* ---------- recognition flash (light from Olive, flooding the frame) ---------- */
+#flash {
+  position: fixed;
+  inset: -25%;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.04);
+  will-change: opacity, transform;
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 226, 1) 0%,
+    rgba(255, 238, 198, 0.98) 28%,
+    rgba(255, 224, 170, 0.9) 52%,
+    rgba(252, 214, 156, 0.66) 78%,
+    rgba(250, 210, 150, 0) 100%
+  );
+}
+
+/* ---------- fade curtain ---------- */
+#fade {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 40;
+  opacity: 1;
+  transition: opacity 2.4s ease;
+  pointer-events: none;
+}
+#fade.clear { opacity: 0; }
+
+/* ---------- title screen ---------- */
+#title-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 62%, rgba(120, 78, 30, 0.22), transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 110%, rgba(35, 22, 12, 0.85), transparent 75%),
+    var(--night);
+  transition: opacity 2.2s ease;
+}
+#title-screen.leaving { opacity: 0; pointer-events: none; }
+
+.title-over, .title-under {
+  font-family: var(--fell);
+  font-style: italic;
+  font-size: clamp(0.85rem, 1.6vw, 1.1rem);
+  color: var(--ink-dim);
+  letter-spacing: 0.14em;
+}
+.title-main {
+  font-family: var(--fell);
+  font-weight: 400;
+  font-size: clamp(3.2rem, 9.5vw, 7.5rem);
+  line-height: 0.96;
+  letter-spacing: 0.04em;
+  margin: 2.4rem 0;
+  color: var(--ink);
+  text-shadow: 0 0 60px rgba(232, 185, 106, 0.25);
+}
+#enter-btn, #again-btn {
+  margin-top: 3rem;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.32em;
+  text-transform: lowercase;
+  color: var(--candle);
+  background: transparent;
+  border: 1px solid rgba(232, 185, 106, 0.4);
+  border-radius: 2rem;
+  padding: 0.85rem 2.6rem 0.95rem;
+  cursor: pointer;
+  transition: background 0.5s ease, color 0.5s ease, box-shadow 0.5s ease;
+}
+#enter-btn:hover, #again-btn:hover {
+  background: rgba(232, 185, 106, 0.12);
+  box-shadow: 0 0 40px rgba(232, 185, 106, 0.18);
+}
+
+/* ---------- dialogue ---------- */
+#dialogue {
+  position: fixed;
+  left: 50%;
+  bottom: 11vh;
+  transform: translateX(-50%);
+  width: min(760px, 86vw);
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+.dlg-name {
+  font-family: var(--serif);
+  font-size: 0.82rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--accent, var(--candle));
+  margin-bottom: 1.1rem;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.9);
+}
+.dlg-text {
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0,0,0,1);
+  min-height: 3em;
+}
+.dlg-text.answer {
+  font-style: italic;
+  font-weight: 400;
+  color: #f4ead6;
+}
+.dlg-hint {
+  margin-top: 1.4rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  color: var(--ink-dim);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.dlg-hint.show { opacity: 0.75; animation: hintPulse 2.6s ease-in-out infinite; }
+@keyframes hintPulse { 50% { opacity: 0.35; } }
+
+/* ---------- ceremony text ---------- */
+#ceremony {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 12;
+  pointer-events: none;
+}
+#ceremony-text {
+  font-family: var(--fell);
+  font-style: italic;
+  text-align: center;
+  font-size: clamp(1.4rem, 3.2vw, 2.4rem);
+  line-height: 1.6;
+  color: var(--ink);
+  text-shadow: 0 2px 24px rgba(0,0,0,0.9);
+  max-width: 30em;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+#ceremony-text.show { opacity: 1; }
+
+/* ---------- progress candles ---------- */
+#progress {
+  position: fixed;
+  bottom: 2.6vh;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 14px;
+  z-index: 10;
+}
+.wick {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid rgba(239, 230, 212, 0.35);
+  background: transparent;
+  transition: all 1.2s ease;
+}
+.wick.lit {
+  background: var(--wick-color, var(--candle));
+  border-color: transparent;
+  box-shadow: 0 0 12px var(--wick-color, var(--candle));
+}
+
+/* ---------- hints / chrome ---------- */
+#move-hint {
+  position: fixed;
+  top: 9vh;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  color: var(--ink-dim);
+  z-index: 10;
+  text-shadow: 0 1px 6px #000;
+  transition: opacity 2s ease;
+  pointer-events: none;
+}
+#mute-btn {
+  position: fixed;
+  top: 8.6vh;
+  right: 2.2vw;
+  z-index: 15;
+  font-family: var(--serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  color: var(--ink-dim);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+#mute-btn:hover { color: var(--ink); }
+
+/* ---------- end card ---------- */
+#end-card {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,0,0,0.0), rgba(0,0,0,0.55));
+  opacity: 0;
+  transition: opacity 3s ease;
+  pointer-events: none;
+}
+#end-card.show { opacity: 1; pointer-events: auto; }
+.end-line {
+  font-family: var(--fell);
+  font-style: italic;
+  font-size: clamp(1.5rem, 3.4vw, 2.6rem);
+  color: var(--ink);
+  line-height: 1.7;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.95);
+}
+
+.hidden { opacity: 0 !important; pointer-events: none !important; }
+
+body.can-click-figures #app canvas { cursor: default; }
+body.figure-hover #app canvas { cursor: pointer; }
