@@ -59,6 +59,7 @@ export function SequelWorld({
             episode={episode}
             activeBeatId={activeBeatId}
             onBeatSelect={onBeatSelect}
+            interactive={episode.playback === 'interactive'}
           />
           <SequelGirl
             pose={episode.room.girlPose}

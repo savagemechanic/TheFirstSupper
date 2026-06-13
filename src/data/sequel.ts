@@ -83,6 +83,8 @@ export type SequelCall = {
   line: string
 }
 
+export type SequelPlaybackMode = 'auto-chaos' | 'auto-clarity' | 'missing' | 'interactive'
+
 export type SequelRoomObject = {
   id: string
   label: string
@@ -114,6 +116,7 @@ export type SequelBeat = {
   id: string
   object: string
   line: string
+  holdMs?: number
   girlAction?: SequelGirlAction
   call?: SequelCall
 }
@@ -125,6 +128,7 @@ export type SequelEpisode = {
   setting: string
   theme: string
   mode: 'apartment' | 'savior' | 'missing' | 'house'
+  playback: SequelPlaybackMode
   playable: boolean
   room: SequelRoom
   beats: SequelBeat[]
@@ -385,7 +389,8 @@ export const sequelEpisodes: SequelEpisode[] = [
     setting: 'A serviced apartment in Lagos',
     theme: 'complete confusion',
     mode: 'apartment',
-    playable: true,
+    playback: 'auto-chaos',
+    playable: false,
     room: {
       kind: 'serviced-apartment',
       girlPose: 'restless',
@@ -413,42 +418,49 @@ export const sequelEpisodes: SequelEpisode[] = [
         id: 'bed',
         object: 'Actual bed',
         line: 'Sleep leaves first. The bed becomes proof that the night happened without her.',
+        holdMs: 4000,
         girlAction: 'restless-bed-loop',
       },
       {
         id: 'plate',
         object: 'Untouched food',
         line: 'Food stays on the table until appetite becomes another language she cannot speak.',
+        holdMs: 2400,
         girlAction: 'rejects-food',
       },
       {
         id: 'school',
         object: 'TV and school visions',
         line: 'Previous schools keep playing in her head. Every face feels like it knows her from somewhere.',
+        holdMs: 3200,
         girlAction: 'turns-to-school-visions',
       },
       {
         id: 'window',
         object: 'Window, curtains, blinds',
         line: 'Lagos stays outside the glass, but her reflection keeps returning as someone from school.',
+        holdMs: 2100,
         girlAction: 'checks-unfamiliar-lagos-window',
       },
       {
         id: 'desk',
         object: 'Work desk',
         line: 'The desk becomes a search field. Papers move. The laptop glow asks for an answer and gives none.',
+        holdMs: 1900,
         girlAction: 'scatters-desk-search',
       },
       {
         id: 'phone',
         object: 'Phone',
         line: 'She calls everyone for clarity. Her mother says she is lying. Her father says she is lying.',
+        holdMs: 2800,
         girlAction: 'calls-for-clarity',
       },
       {
         id: 'hospital',
         object: 'Fluorescent corridor',
         line: 'Someone takes her to a psychiatric hospital. The room becomes cold. They call it bipolar and hand her medication.',
+        holdMs: 4200,
         girlAction: 'hospital-stillness',
       },
     ],
@@ -461,7 +473,8 @@ export const sequelEpisodes: SequelEpisode[] = [
     setting: 'A clearer room with family pressure bleeding through the walls',
     theme: 'partial clarity',
     mode: 'savior',
-    playable: true,
+    playback: 'auto-clarity',
+    playable: false,
     room: {
       kind: 'savior-room',
       girlPose: 'searching',
@@ -480,6 +493,7 @@ export const sequelEpisodes: SequelEpisode[] = [
         id: 'deja-vu',
         object: 'Repeating glass',
         line: 'Do you get déjà vu? she asks, because the room has already happened and still refuses to explain itself.',
+        holdMs: 4600,
         girlAction: 'phone-call-boss',
         call: {
           speaker: 'Boss',
@@ -490,24 +504,28 @@ export const sequelEpisodes: SequelEpisode[] = [
         id: 'off-medication',
         object: 'Open bottle',
         line: 'She goes off medication and the world sharpens in the wrong places.',
+        holdMs: 3600,
         girlAction: 'medicine-drift',
       },
       {
         id: 'family-table',
         object: 'Family table',
         line: 'The sentence underneath everything appears: she was created to be the savior of her family, to save them from poverty.',
+        holdMs: 4800,
         girlAction: 'family-pressure-stillness',
       },
       {
         id: 'second-hospital',
         object: 'Second hospital',
         line: 'She explains again. They call it schizoaffective and put her on antipsychotics.',
+        holdMs: 4200,
         girlAction: 'hospital-stillness',
       },
       {
         id: 'quiet-brain',
         object: 'Quiet room',
         line: 'Immediately, her brain relaxes. The picture does not become easy, but it becomes clear.',
+        holdMs: 5200,
         girlAction: 'hospital-stillness',
       },
     ],
@@ -520,6 +538,7 @@ export const sequelEpisodes: SequelEpisode[] = [
     setting: 'A sealed hallway where the third door refuses to open',
     theme: 'discernment',
     mode: 'missing',
+    playback: 'missing',
     playable: false,
     room: {
       kind: 'sealed-hallway',
@@ -554,6 +573,7 @@ export const sequelEpisodes: SequelEpisode[] = [
     setting: 'A room and parlour one-bedroom flat she bought for herself',
     theme: 'white walls, white doors, survival inside ownership',
     mode: 'house',
+    playback: 'interactive',
     playable: true,
     room: {
       kind: 'white-room-and-parlour',

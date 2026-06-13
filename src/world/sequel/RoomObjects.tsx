@@ -8,12 +8,14 @@ type RoomObjectsProps = {
   episode: SequelEpisode
   activeBeatId: string
   onBeatSelect: (beatId: string) => void
+  interactive: boolean
 }
 
 export function RoomObjects({
   episode,
   activeBeatId,
   onBeatSelect,
+  interactive,
 }: RoomObjectsProps) {
   return (
     <group>
@@ -23,6 +25,7 @@ export function RoomObjects({
           object={object}
           active={object.beatId === activeBeatId}
           onBeatSelect={onBeatSelect}
+          interactive={interactive}
         />
       ))}
     </group>
@@ -33,13 +36,15 @@ function InteractiveRoomObject({
   object,
   active,
   onBeatSelect,
+  interactive,
 }: {
   object: SequelRoomObject
   active: boolean
   onBeatSelect: (beatId: string) => void
+  interactive: boolean
 }) {
   const [hovered, setHovered] = useState(false)
-  const clickable = Boolean(object.beatId)
+  const clickable = interactive && Boolean(object.beatId)
   const glow = active || hovered
 
   return (
@@ -48,7 +53,7 @@ function InteractiveRoomObject({
       rotation={[0, object.rotationY ?? 0, 0]}
       scale={object.scale ?? [1, 1, 1]}
       onClick={(event) => {
-        if (!object.beatId) {
+        if (!clickable || !object.beatId) {
           return
         }
 

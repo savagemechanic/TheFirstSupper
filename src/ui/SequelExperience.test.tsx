@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { SequelExperience } from './SequelExperience'
 
 vi.mock('../world/sequel/SequelWorld', () => ({
@@ -20,6 +20,10 @@ vi.mock('../world/sequel/SequelWorld', () => ({
 }))
 
 describe('SequelExperience', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
   it('renders nothing until it is active', () => {
     render(<SequelExperience active={false} onReset={vi.fn()} />)
 
@@ -33,9 +37,24 @@ describe('SequelExperience', () => {
     expect(screen.getByTestId('mock-sequel-world')).toHaveAttribute('data-beat-id', 'bed')
     expect(screen.getByText('Episode One')).toBeInTheDocument()
     expect(screen.getByText('The Serviced Apartment')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /actual bed/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /tv/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /work desk/i })).toBeInTheDocument()
+    expect(screen.getByText(/Sleep leaves first/i)).toBeInTheDocument()
+    expect(screen.queryByText(/The phone goes silent/i)).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /actual bed/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /tv/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /work desk/i })).not.toBeInTheDocument()
+  })
+
+  it('loops episode one beats automatically without artifact clicks', () => {
+    vi.useFakeTimers()
+    render(<SequelExperience active onReset={vi.fn()} />)
+
+    expect(screen.getByTestId('mock-sequel-world')).toHaveAttribute('data-beat-id', 'bed')
+
+    act(() => {
+      vi.advanceTimersByTime(4200)
+    })
+
+    expect(screen.getByTestId('mock-sequel-world')).toHaveAttribute('data-beat-id', 'plate')
   })
 
   it('advances through episode two, the missing episode, and episode four', async () => {
@@ -46,8 +65,10 @@ describe('SequelExperience', () => {
     expect(screen.getByText('Episode Two')).toBeInTheDocument()
     expect(screen.getByText('The Savior Script')).toBeInTheDocument()
     expect(screen.getByText(/Do you get déjà vu/i)).toBeInTheDocument()
+    expect(screen.queryByText(/The savior script remains visible/i)).not.toBeInTheDocument()
     expect(screen.getByText('Boss')).toBeInTheDocument()
     expect(screen.getByText('Stay with it. What repeated?')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /phone to boss/i })).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: /next episode/i }))
     expect(screen.getByText('The Missing Episode')).toBeInTheDocument()
@@ -57,6 +78,9 @@ describe('SequelExperience', () => {
     await user.click(screen.getByRole('button', { name: /next episode/i }))
     expect(screen.getByText('Episode Four')).toBeInTheDocument()
     expect(screen.getByText('The House She Bought')).toBeInTheDocument()
-    expect(screen.getByText(/gym five days a week/i)).toBeInTheDocument()
+    expect(screen.getByText(/For six months/i)).toBeInTheDocument()
+    expect(screen.queryByText(/She survived it on ground she owned/i)).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /gym shoes/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /meditation mat/i })).toBeInTheDocument()
   })
 })

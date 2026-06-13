@@ -56,15 +56,18 @@ describe('After the Light sequel model', () => {
     expect(episode.room.cameraBeats.length).toBeGreaterThanOrEqual(4)
   })
 
-  it('makes episode one playable through chaotic girl actions in the room', () => {
+  it('loops episode one automatically through chaotic girl actions in the room', () => {
     const episode = sequelEpisodes[0]
     const beatActions = Object.fromEntries(
       episode.beats.map((beat) => [beat.id, beat.girlAction]),
     )
-    const clickableObjectIds = episode.room.objects
+    const sequencedObjectIds = episode.room.objects
       .filter((object) => object.beatId)
       .map((object) => object.id)
 
+    expect(episode.playback).toBe('auto-chaos')
+    expect(episode.playable).toBe(false)
+    expect(episode.beats.every((beat) => typeof beat.holdMs === 'number')).toBe(true)
     expect(beatActions).toMatchObject({
       bed: 'restless-bed-loop',
       plate: 'rejects-food',
@@ -73,7 +76,7 @@ describe('After the Light sequel model', () => {
       window: 'checks-unfamiliar-lagos-window',
       desk: 'scatters-desk-search',
     })
-    expect(clickableObjectIds).toEqual(expect.arrayContaining([
+    expect(sequencedObjectIds).toEqual(expect.arrayContaining([
       'actual-bed',
       'untouched-food',
       'tv',
@@ -101,11 +104,14 @@ describe('After the Light sequel model', () => {
     expect(text).toContain('clear')
   })
 
-  it('makes episode two a deja vu phone call with Boss', () => {
+  it('loops episode two automatically through the deja vu phone call with Boss', () => {
     const episode = sequelEpisodes[1]
     const dejaVuBeat = episode.beats.find((beat) => beat.id === 'deja-vu')
     const phone = episode.room.objects.find((object) => object.id === 'phone')
 
+    expect(episode.playback).toBe('auto-clarity')
+    expect(episode.playable).toBe(false)
+    expect(episode.beats.every((beat) => typeof beat.holdMs === 'number')).toBe(true)
     expect(dejaVuBeat?.girlAction).toBe('phone-call-boss')
     expect(dejaVuBeat?.call).toEqual({
       speaker: 'Boss',
@@ -130,6 +136,8 @@ describe('After the Light sequel model', () => {
     const text = JSON.stringify(episode).toLowerCase()
     const objectIds = episode.room.objects.map((object) => object.id)
 
+    expect(episode.playback).toBe('interactive')
+    expect(episode.playable).toBe(true)
     expect(episode.setting).toContain('room and parlour')
     expect(text).toContain('house she bought')
     expect(text).toContain('gym five days a week')

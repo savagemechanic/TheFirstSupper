@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { sequelEpisodes } from '../data/sequel'
 import { SequelWorld } from '../world/sequel/SequelWorld'
 
@@ -14,10 +14,27 @@ export function SequelExperience({ active, onReset }: SequelExperienceProps) {
   const activeBeat = episode.beats[beatIndex] ?? episode.beats[0]
   const canGoBack = episodeIndex > 0
   const canGoForward = episodeIndex < sequelEpisodes.length - 1
+  const isAutoplay = episode.playback === 'auto-chaos' || episode.playback === 'auto-clarity'
+  const isInteractive = episode.playback === 'interactive'
+  const isMissingEpisode = episode.playback === 'missing'
+  const showCue = !isMissingEpisode
+  const activeHoldMs = activeBeat.holdMs ?? getDefaultHoldMs(episode.playback)
   const objectControls = useMemo(
-    () => episode.room.objects.filter((object) => object.beatId),
-    [episode],
+    () => (isInteractive ? episode.room.objects.filter((object) => object.beatId) : []),
+    [episode, isInteractive],
   )
+
+  useEffect(() => {
+    if (!active || !isAutoplay || episode.beats.length < 2) {
+      return
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      setBeatIndex((currentIndex) => (currentIndex + 1) % episode.beats.length)
+    }, activeHoldMs)
+
+    return () => window.clearTimeout(timeoutId)
+  }, [active, activeHoldMs, episode.beats.length, episode.id, isAutoplay])
 
   if (!active) {
     return null
@@ -65,7 +82,7 @@ export function SequelExperience({ active, onReset }: SequelExperienceProps) {
           <p>{episode.theme}</p>
         </div>
 
-        {episode.playable && (
+        {showCue && (
           <p className="sequel-cue" aria-live="polite">
             {activeBeat.line}
           </p>
@@ -78,7 +95,7 @@ export function SequelExperience({ active, onReset }: SequelExperienceProps) {
           </div>
         )}
 
-        {episode.playable ? (
+        {isInteractive && (
           <div className="sequel-artifacts" aria-label={`${episode.title} objects`}>
             {objectControls.map((object) => (
               <button
@@ -95,7 +112,9 @@ export function SequelExperience({ active, onReset }: SequelExperienceProps) {
               </button>
             ))}
           </div>
-        ) : (
+        )}
+
+        {isMissingEpisode && (
           <div className="sequel-missing" role="note">
             <span aria-hidden="true" />
             <p>{episode.finalLine}</p>
@@ -116,4 +135,16 @@ export function SequelExperience({ active, onReset }: SequelExperienceProps) {
       </div>
     </section>
   )
+}
+
+function getDefaultHoldMs(playback: string) {
+  if (playback === 'auto-chaos') {
+    return 3000
+  }
+
+  if (playback === 'auto-clarity') {
+    return 4400
+  }
+
+  return 3600
 }
