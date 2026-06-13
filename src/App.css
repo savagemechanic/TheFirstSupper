@@ -267,7 +267,10 @@
 }
 
 .diegetic-line__continue:focus-visible,
-.reset-button:focus-visible {
+.reset-button:focus-visible,
+.after-light-button:focus-visible,
+.sequel-controls button:focus-visible,
+.sequel-artifact:focus-visible {
   outline: 2px solid #ffd491;
   outline-offset: 3px;
 }
@@ -298,6 +301,548 @@
   font-weight: 800;
   cursor: pointer;
   backdrop-filter: blur(12px);
+}
+
+.after-light-button {
+  pointer-events: auto;
+  position: fixed;
+  left: 50%;
+  bottom: clamp(42px, 8vh, 86px);
+  z-index: 5;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  color: #fff0c6;
+  background: transparent;
+  font-family: var(--ui-font);
+  font-size: clamp(0.82rem, 1.4vw, 0.96rem);
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow:
+    0 2px 0 rgba(40, 22, 8, 0.85),
+    0 0 28px rgba(255, 217, 146, 0.78);
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+.after-light-button::after {
+  content: '';
+  display: block;
+  width: 72%;
+  height: 1px;
+  margin: 0.5rem auto 0;
+  background: currentColor;
+  box-shadow: 0 0 20px rgba(255, 224, 158, 0.86);
+}
+
+.sequel-experience {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+  color: #fff0d0;
+  background: #07090d;
+}
+
+.sequel-canvas-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.sequel-canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.sequel-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+}
+
+.sequel-cue {
+  position: fixed;
+  left: clamp(18px, 3.5vw, 46px);
+  bottom: clamp(174px, 25vh, 240px);
+  z-index: 3;
+  width: min(460px, calc(100vw - 44px));
+  margin: 0;
+  color: rgba(255, 239, 210, 0.88);
+  font-family: var(--text-font);
+  font-size: clamp(0.78rem, 1.12vw, 0.98rem);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-shadow:
+    0 2px 0 rgba(12, 7, 4, 0.82),
+    0 12px 26px rgba(0, 0, 0, 0.86);
+}
+
+.sequel-call {
+  position: fixed;
+  left: clamp(18px, 3.5vw, 46px);
+  bottom: clamp(262px, 36vh, 330px);
+  z-index: 3;
+  width: min(360px, calc(100vw - 44px));
+  color: #fff2d5;
+  text-shadow:
+    0 2px 0 rgba(12, 7, 4, 0.82),
+    0 10px 24px rgba(0, 0, 0, 0.86),
+    0 0 20px rgba(255, 208, 138, 0.3);
+}
+
+.sequel-call p {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.sequel-call p:first-child {
+  color: #f4c779;
+  font-family: var(--ui-font);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.sequel-call p:last-child {
+  margin-top: 0.18rem;
+  font-family: var(--text-font);
+  font-size: clamp(0.9rem, 1.35vw, 1.08rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.sequel-world {
+  pointer-events: auto;
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+  color: #fff0d0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 223, 161, 0.16), transparent 34%),
+    linear-gradient(180deg, rgba(10, 12, 17, 0.94), rgba(9, 8, 8, 0.98));
+}
+
+.sequel-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sequel-window {
+  position: absolute;
+  top: 11vh;
+  right: 8vw;
+  width: min(460px, 38vw);
+  height: 38vh;
+  border: 1px solid rgba(170, 211, 255, 0.16);
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 25% 100%,
+    linear-gradient(180deg, rgba(11, 24, 44, 0.64), rgba(5, 10, 20, 0.8));
+  box-shadow: 0 0 70px rgba(58, 111, 155, 0.2);
+}
+
+.sequel-floor {
+  position: absolute;
+  left: -8vw;
+  right: -8vw;
+  bottom: -12vh;
+  height: 42vh;
+  transform: skewY(-4deg);
+  background:
+    linear-gradient(90deg, rgba(255, 221, 170, 0.08) 1px, transparent 1px) 0 0 / 140px 100%,
+    linear-gradient(180deg, rgba(93, 59, 45, 0.4), rgba(22, 16, 15, 0.96));
+}
+
+.sequel-bed,
+.sequel-table,
+.sequel-door {
+  position: absolute;
+  border-radius: 4px;
+  background: rgba(255, 226, 181, 0.12);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.38);
+}
+
+.sequel-bed {
+  left: 8vw;
+  bottom: 18vh;
+  width: min(360px, 32vw);
+  height: 88px;
+  border-top: 8px solid rgba(255, 235, 207, 0.34);
+}
+
+.sequel-table {
+  left: 42vw;
+  bottom: 23vh;
+  width: min(420px, 34vw);
+  height: 62px;
+  background: rgba(98, 56, 39, 0.72);
+}
+
+.sequel-door {
+  right: 11vw;
+  bottom: 16vh;
+  width: min(180px, 16vw);
+  height: 48vh;
+  border: 1px solid rgba(255, 224, 171, 0.12);
+  background: rgba(26, 22, 22, 0.82);
+}
+
+.sequel-object {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+  background: #ffd58a;
+  box-shadow: 0 0 34px rgba(255, 206, 122, 0.58);
+}
+
+.sequel-object--phone {
+  left: 51vw;
+  bottom: 34vh;
+  width: 30px;
+  height: 48px;
+  border-radius: 6px;
+}
+
+.sequel-object--plate {
+  left: 46vw;
+  bottom: 35vh;
+  width: 72px;
+  height: 18px;
+}
+
+.sequel-object--corridor {
+  left: 22vw;
+  top: 8vh;
+  width: 16vw;
+  height: 68vh;
+  border-radius: 0;
+  opacity: 0.22;
+}
+
+.sequel-object--fluorescent,
+.sequel-object--hospital {
+  left: 12vw;
+  top: 18vh;
+  width: 76vw;
+  height: 6px;
+  border-radius: 0;
+  background: #d7fff1;
+  opacity: 0.42;
+}
+
+.sequel-object--family,
+.sequel-object--script,
+.sequel-object--glass {
+  left: 44vw;
+  bottom: 42vh;
+  width: 56px;
+  height: 56px;
+}
+
+.sequel-object--script {
+  left: 58vw;
+  width: 120px;
+  height: 18px;
+  border-radius: 2px;
+}
+
+.sequel-object--sealed,
+.sequel-object--absence,
+.sequel-object--static {
+  inset: auto auto 20vh 50%;
+  width: 2px;
+  height: 54vh;
+  background: rgba(255, 255, 255, 0.24);
+  opacity: 0.5;
+}
+
+.sequel-object--keys,
+.sequel-object--shoes,
+.sequel-object--books,
+.sequel-object--cushion,
+.sequel-object--dawn {
+  bottom: 34vh;
+}
+
+.sequel-object--keys {
+  left: 36vw;
+  width: 42px;
+  height: 18px;
+}
+
+.sequel-object--shoes {
+  left: 44vw;
+  width: 76px;
+  height: 26px;
+  background: #b6d0ff;
+}
+
+.sequel-object--books {
+  left: 55vw;
+  width: 120px;
+  height: 34px;
+  border-radius: 3px;
+  background: #e8b783;
+}
+
+.sequel-object--cushion {
+  left: 66vw;
+  width: 64px;
+  height: 18px;
+  background: #8ea575;
+}
+
+.sequel-object--dawn {
+  right: 10vw;
+  top: 18vh;
+  width: 160px;
+  height: 160px;
+  background: rgba(255, 195, 107, 0.9);
+}
+
+.sequel-world--apartment {
+  animation: apartment-drift 7s ease-in-out infinite alternate;
+}
+
+.sequel-world--savior {
+  background:
+    radial-gradient(circle at 48% 42%, rgba(235, 216, 152, 0.2), transparent 32%),
+    linear-gradient(120deg, rgba(18, 28, 34, 0.96), rgba(12, 10, 13, 0.98));
+}
+
+.sequel-world--missing {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 80px 100%,
+    #070708;
+}
+
+.sequel-world--house {
+  background:
+    radial-gradient(circle at 72% 30%, rgba(255, 189, 99, 0.3), transparent 30%),
+    linear-gradient(180deg, rgba(23, 18, 14, 0.98), rgba(10, 10, 10, 0.98));
+}
+
+.sequel-heading {
+  position: fixed;
+  left: clamp(22px, 4vw, 64px);
+  top: clamp(28px, 5vh, 64px);
+  z-index: 2;
+  width: min(560px, 70vw);
+  text-shadow: 0 4px 26px rgba(0, 0, 0, 0.82);
+}
+
+.sequel-heading p,
+.sequel-status p:last-child {
+  margin: 0;
+  color: #eabf7b;
+  font-family: var(--ui-font);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sequel-heading h2,
+.sequel-heading h3 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.sequel-heading h2 {
+  color: #fff3d2;
+  font-family: var(--display-font);
+  font-size: clamp(3rem, 8vw, 8.2rem);
+  font-weight: 500;
+  line-height: 0.86;
+}
+
+.sequel-heading h3 {
+  margin-top: 0.46rem;
+  color: #f6d49a;
+  font-family: var(--text-font);
+  font-size: clamp(1rem, 2vw, 1.32rem);
+  font-weight: 700;
+}
+
+.sequel-experience .sequel-heading {
+  width: min(360px, 44vw);
+}
+
+.sequel-experience .sequel-heading p,
+.sequel-experience .sequel-status p:last-child {
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+}
+
+.sequel-experience .sequel-heading h2 {
+  font-size: clamp(1.45rem, 3vw, 2.6rem);
+  line-height: 0.98;
+}
+
+.sequel-experience .sequel-heading h3 {
+  margin-top: 0.22rem;
+  font-size: clamp(0.82rem, 1.1vw, 1rem);
+}
+
+.sequel-status {
+  position: fixed;
+  right: clamp(22px, 4vw, 64px);
+  top: clamp(104px, 15vh, 168px);
+  z-index: 2;
+  width: min(360px, 36vw);
+  color: #f4d9ad;
+  text-align: right;
+  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.72);
+}
+
+.sequel-status p {
+  margin: 0;
+  font-family: var(--text-font);
+  font-size: clamp(0.92rem, 1.4vw, 1.08rem);
+  font-weight: 700;
+}
+
+.sequel-experience .sequel-status {
+  top: clamp(28px, 5vh, 64px);
+  width: min(330px, 34vw);
+}
+
+.sequel-experience .sequel-status p {
+  font-size: clamp(0.76rem, 1vw, 0.92rem);
+}
+
+.sequel-line {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(140px, 21vh, 220px);
+  z-index: 3;
+  width: min(760px, calc(100vw - 48px));
+  transform: translateX(-50%);
+  color: #fff3d6;
+  text-shadow:
+    0 2px 0 rgba(22, 13, 8, 0.82),
+    0 12px 28px rgba(0, 0, 0, 0.8),
+    0 0 30px rgba(255, 201, 125, 0.26);
+}
+
+.sequel-line p {
+  margin: 0;
+  font-family: var(--display-font);
+  font-size: clamp(1.34rem, 3vw, 2.55rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+
+.sequel-artifacts {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(72px, 11vh, 118px);
+  z-index: 3;
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: min(1020px, calc(100vw - 48px));
+  transform: translateX(-50%);
+  gap: 0.28rem 0.58rem;
+  overflow: visible;
+  padding-bottom: 8px;
+}
+
+.sequel-artifact,
+.sequel-controls button {
+  min-height: 36px;
+  border: 0;
+  color: #ffe7b7;
+  background: transparent;
+  font-family: var(--ui-font);
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  white-space: normal;
+  cursor: pointer;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+}
+
+.sequel-artifact {
+  opacity: 0.58;
+}
+
+.sequel-artifact--active {
+  opacity: 1;
+  color: #fff5d6;
+}
+
+.sequel-artifact--active::after,
+.sequel-controls button:not(:disabled)::after {
+  content: '';
+  display: block;
+  height: 1px;
+  margin-top: 0.34rem;
+  background: currentColor;
+  box-shadow: 0 0 14px rgba(255, 222, 161, 0.78);
+}
+
+.sequel-missing {
+  position: fixed;
+  left: 50%;
+  bottom: 22vh;
+  z-index: 3;
+  pointer-events: auto;
+  width: min(540px, calc(100vw - 48px));
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.sequel-missing span {
+  display: block;
+  width: 1px;
+  height: 190px;
+  margin: 0 auto 1rem;
+  background: rgba(255, 241, 211, 0.5);
+  box-shadow: 0 0 34px rgba(255, 255, 255, 0.45);
+}
+
+.sequel-missing p {
+  margin: 0;
+  font-family: var(--display-font);
+  font-size: clamp(1.35rem, 3vw, 2.4rem);
+  letter-spacing: 0;
+}
+
+.sequel-controls {
+  position: fixed;
+  right: clamp(20px, 3vw, 46px);
+  bottom: clamp(18px, 4vh, 38px);
+  z-index: 3;
+  pointer-events: auto;
+  display: flex;
+  gap: 0.84rem;
+}
+
+.sequel-controls button:disabled {
+  cursor: default;
+  opacity: 0.25;
+}
+
+@keyframes apartment-drift {
+  from {
+    filter: hue-rotate(0deg) contrast(1);
+  }
+
+  to {
+    filter: hue-rotate(-10deg) contrast(1.08);
+  }
 }
 
 @keyframes glyph-appear {
@@ -379,5 +924,155 @@
 
   .diegetic-line--continuation .diegetic-line__text {
     font-size: clamp(0.92rem, 4.2vw, 1.14rem);
+  }
+
+  .after-light-button {
+    width: min(82vw, 360px);
+    font-size: 0.74rem;
+  }
+
+  .sequel-heading {
+    left: 16px;
+    top: 18px;
+    width: min(76vw, 360px);
+  }
+
+  .sequel-experience .sequel-heading {
+    top: 14px;
+    width: min(210px, 54vw);
+  }
+
+  .sequel-heading h2 {
+    font-size: clamp(2.2rem, 13vw, 4.4rem);
+  }
+
+  .sequel-experience .sequel-heading h2 {
+    font-size: clamp(1.18rem, 6vw, 1.55rem);
+    line-height: 1;
+  }
+
+  .sequel-heading h3 {
+    font-size: 0.92rem;
+  }
+
+  .sequel-experience .sequel-heading h3 {
+    margin-top: 0.12rem;
+    font-size: 0.64rem;
+    line-height: 1.08;
+  }
+
+  .sequel-experience .sequel-heading p,
+  .sequel-experience .sequel-status p:last-child {
+    font-size: 0.55rem;
+    line-height: 1.05;
+  }
+
+  .sequel-status {
+    left: 16px;
+    right: auto;
+    top: 158px;
+    width: min(76vw, 340px);
+    text-align: left;
+  }
+
+  .sequel-experience .sequel-status {
+    top: 84px;
+    width: min(230px, calc(100vw - 32px));
+  }
+
+  .sequel-experience .sequel-status p {
+    font-size: 0.62rem;
+    line-height: 1.16;
+  }
+
+  .sequel-cue {
+    left: 16px;
+    bottom: 224px;
+    width: calc(100vw - 32px);
+    font-size: 0.78rem;
+    line-height: 1.28;
+  }
+
+  .sequel-call {
+    left: 16px;
+    bottom: 270px;
+    width: calc(100vw - 32px);
+  }
+
+  .sequel-call p:first-child {
+    font-size: 0.58rem;
+  }
+
+  .sequel-call p:last-child {
+    font-size: 0.82rem;
+  }
+
+  .sequel-line {
+    bottom: 190px;
+    width: calc(100vw - 32px);
+  }
+
+  .sequel-line p {
+    font-size: clamp(1.08rem, 5.8vw, 1.58rem);
+  }
+
+  .sequel-artifacts {
+    left: 16px;
+    right: 16px;
+    bottom: 74px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    transform: none;
+    max-width: none;
+    gap: 0.34rem;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .sequel-controls {
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.34rem;
+  }
+
+  .sequel-controls button,
+  .sequel-artifact {
+    min-width: 0;
+    min-height: 28px;
+    font-size: 0.46rem;
+    line-height: 1.08;
+    letter-spacing: 0.05em;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .sequel-window {
+    right: -8vw;
+    width: 56vw;
+  }
+
+  .sequel-bed {
+    left: -8vw;
+    width: 48vw;
+  }
+
+  .sequel-table {
+    left: 28vw;
+    width: 58vw;
+  }
+
+  .sequel-door {
+    right: -2vw;
+    width: 28vw;
+  }
+
+  .sequel-object--dawn {
+    right: -20vw;
+    top: 20vh;
+    opacity: 0.82;
   }
 }

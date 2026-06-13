@@ -5,7 +5,23 @@ import App from './App'
 import { exchange } from './data/exchange'
 
 vi.mock('./world/FirstSupperScene', () => ({
-  FirstSupperScene: () => <div data-testid="mock-first-supper-scene" />,
+  FirstSupperScene: ({
+    onShotSettled,
+  }: {
+    onShotSettled: (phase: string) => void
+  }) => (
+    <div data-testid="mock-first-supper-scene">
+      <button type="button" onClick={() => onShotSettled('recognition-settled')}>
+        settle recognition
+      </button>
+    </div>
+  ),
+}))
+
+vi.mock('./world/sequel/SequelWorld', () => ({
+  SequelWorld: ({ activeEpisodeId }: { activeEpisodeId: string }) => (
+    <div data-testid="mock-sequel-world" data-episode-id={activeEpisodeId} />
+  ),
 }))
 
 describe('App idle guidance', () => {
@@ -42,5 +58,18 @@ describe('App idle guidance', () => {
     })
 
     expect(screen.getByTestId('diegetic-line')).toHaveTextContent(exchange.question)
+  })
+
+  it('offers the sequel only after recognition has settled', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    expect(screen.queryByRole('button', { name: /enter after the light/i })).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: /settle recognition/i }))
+    expect(screen.getByRole('button', { name: /enter after the light/i })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: /enter after the light/i }))
+    expect(screen.getByText('The Serviced Apartment')).toBeInTheDocument()
   })
 })
